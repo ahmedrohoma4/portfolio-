@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed Rohoma — AI Video Producer &amp; Portfolio</title>
+  <meta name="description" content="AI Video Production Portfolio by Ahmed Rohoma — Commercial Product Ads, Corporate Explainers, AI Presenters, Cinematic Trailers, Drama, and VFX for Brands & Agencies." />
+
+  <!-- Fonts: Playfair Display (Editorial), Inter (English UI), Cairo (Arabic UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Obsidian Cinema Dark + Warm Champagne Gold
+       ===================================================================== */
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111115;
+      --bg-card: #131318;
+      --bg-card-hover: #191920;
+      --surface-glass: rgba(15, 15, 20, 0.80);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --gold: #d4a853;
+      --gold-light: #e8c780;
+      --gold-dim: rgba(212, 168, 83, 0.14);
+      --gold-border: rgba(212, 168, 83, 0.35);
+      --text: #f4f3ef;
+      --text-secondary: #a8a6a1;
+      --text-muted: #72716d;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-ar: "Cairo", "Inter", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 168, 83, 0.11), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 90% 25%, rgba(212, 168, 83, 0.05), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =====================================================================
+       HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(212, 168, 83, 0.25), rgba(212, 168, 83, 0.05));
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    html[dir="rtl"] .brand-sub {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .lang-btn:hover {
+      border-color: var(--gold-border);
+      color: var(--gold-light);
+      background: var(--gold-dim);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5be73, #c8973f);
+      color: #0b0a08;
+      box-shadow: 0 10px 28px rgba(212, 168, 83, 0.24);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 168, 83, 0.34);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       OWNER SETUP BANNER (Hidden from recruiters & companies; use ?setup=1)
+       ===================================================================== */
+    .setup-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 168, 83, 0.09);
+      border: 1px solid var(--gold-border);
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    body.setup-active .setup-banner {
+      display: flex;
+    }
+
+    .setup-banner-info h3 {
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .setup-banner-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .setup-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .setup-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero {
+      padding: 76px 0 48px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    html[dir="rtl"] .hero-eyebrow {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+      margin-inline: auto;
+      margin-bottom: 20px;
+    }
+
+    html[dir="rtl"] .hero h1 {
+      font-family: var(--font-ar);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    html[dir="rtl"] .hero h1 em {
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: 28px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      max-width: 880px;
+      margin-inline: auto;
+    }
+
+    .stat-item {
+      background: var(--bg-elevated);
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       FEATURED SPOTLIGHT
+       ===================================================================== */
+    .spotlight-section {
+      padding: 18px 0 36px;
+    }
+
+    .spotlight-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(135deg, #171410 0%, #101014 60%, #0d0d11 100%);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spotlight-visual {
+      position: relative;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(212, 168, 83, 0.34), rgba(120, 62, 18, 0.14) 45%, transparent 72%),
+        linear-gradient(160deg, #1c150c 0%, #09090b 100%);
+    }
+
+    .spotlight-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .spotlight-visual:hover img {
+      transform: scale(1.04);
+    }
+
+    .spotlight-art {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .spotlight-art svg {
+      width: 170px;
+      height: 170px;
+      opacity: 0.16;
+      color: var(--gold-light);
+    }
+
+    .spotlight-play-ring {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(12, 12, 15, 0.72);
+      border: 1px solid rgba(232, 199, 128, 0.65);
+      color: var(--gold-light);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 0 12px rgba(212, 168, 83, 0.08);
+      transition: all var(--transition);
+    }
+
+    .spotlight-visual:hover .spotlight-play-ring {
+      transform: scale(1.08);
+      background: var(--gold);
+      color: #0b0a08;
+      box-shadow: 0 0 0 18px rgba(212, 168, 83, 0.14);
+    }
+
+    .spotlight-body {
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .spotlight-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    html[dir="rtl"] .spotlight-tag {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .spotlight-body h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      line-height: 1.2;
+    }
+
+    html[dir="rtl"] .spotlight-body h2 {
+      font-family: var(--font-ar);
+      font-weight: 800;
+    }
+
+    .spotlight-body p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+    }
+
+    .chip-gold {
+      border-color: var(--gold-border);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+    }
+
+    /* =====================================================================
+       SECTION HEADERS
+       ===================================================================== */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    html[dir="rtl"] .section-kicker {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    html[dir="rtl"] .section-title {
+      font-family: var(--font-ar);
+      font-weight: 800;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      max-width: 500px;
+    }
+
+    /* =====================================================================
+       FILTER BAR
+       ===================================================================== */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold-light);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(212, 168, 83, 0.25);
+    }
+
+    .secondary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      inset-inline-start: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      padding-inline-start: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-border);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .mini-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-select {
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .mini-select:focus {
+      border-color: var(--gold-border);
+    }
+
+    /* =====================================================================
+       PORTFOLIO GRID & CARDS
+       ===================================================================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-border);
+      background: var(--bg-card-hover);
+    }
+
+    .video-card:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .video-card.link-missing-setup {
+      border-color: rgba(224, 108, 108, 0.55);
+      border-style: dashed;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #0d0d11;
+    }
+
+    .thumb-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .video-card:hover .thumb-wrap img {
+      transform: scale(1.05);
+    }
+
+    .theme-commercial {
+      background:
+        radial-gradient(circle at 68% 35%, rgba(229, 190, 115, 0.32), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(160, 88, 28, 0.25), transparent 55%),
+        linear-gradient(145deg, #1b140b 0%, #0d0c0f 100%);
+    }
+
+    .theme-motion {
+      background:
+        radial-gradient(circle at 75% 28%, rgba(138, 21, 56, 0.42), transparent 55%),
+        radial-gradient(circle at 22% 78%, rgba(212, 168, 83, 0.14), transparent 50%),
+        linear-gradient(145deg, #1d0e15 0%, #0d0d12 100%);
+    }
+
+    .theme-finance {
+      background:
+        radial-gradient(circle at 75% 30%, rgba(56, 168, 132, 0.26), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(212, 168, 83, 0.14), transparent 50%),
+        linear-gradient(145deg, #0c1b18 0%, #0b0d10 100%);
+    }
+
+    .theme-presenters {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(86, 134, 216, 0.24), transparent 55%),
+        radial-gradient(circle at 80% 78%, rgba(212, 168, 83, 0.16), transparent 50%),
+        linear-gradient(145deg, #101624 0%, #0b0c10 100%);
+    }
+
+    .theme-cinematic {
+      background:
+        radial-gradient(circle at 65% 28%, rgba(196, 118, 62, 0.26), transparent 54%),
+        radial-gradient(circle at 25% 75%, rgba(62, 82, 138, 0.26), transparent 55%),
+        linear-gradient(145deg, #17131a 0%, #0b0b0f 100%);
+    }
+
+    .theme-vfx {
+      background:
+        radial-gradient(circle at 62% 35%, rgba(146, 98, 224, 0.28), transparent 52%),
+        radial-gradient(circle at 28% 75%, rgba(212, 168, 83, 0.2), transparent 52%),
+        linear-gradient(145deg, #161022 0%, #0b0b10 100%);
+    }
+
+    .thumb-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .thumb-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.08) 55%, rgba(9, 9, 11, 0.28) 100%);
+    }
+
+    .thumb-art svg {
+      width: 112px;
+      height: 112px;
+      opacity: 0.24;
+      color: var(--text);
+      transform: translateY(-4px);
+    }
+
+    .thumb-number {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+    }
+
+    .thumb-badges-end {
+      position: absolute;
+      inset-inline-end: 12px;
+      top: 12px;
+      z-index: 2;
+      display: flex;
+      gap: 6px;
+    }
+
+    .badge-overlay {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(9, 9, 11, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+    }
+
+    .badge-pending {
+      background: rgba(18, 18, 22, 0.8);
+      border-color: rgba(212, 168, 83, 0.35);
+      color: var(--gold-light);
+    }
+
+    .thumb-duration {
+      position: absolute;
+      inset-inline-end: 12px;
+      bottom: 12px;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+
+    .play-btn {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(10, 10, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      transition: all var(--transition);
+    }
+
+    .video-card:hover .play-btn {
+      transform: scale(1.1);
+      background: var(--gold);
+      border-color: var(--gold-light);
+      color: #0b0a08;
+      box-shadow: 0 0 28px rgba(212, 168, 83, 0.4);
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    html[dir="rtl"] .card-cat {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-action {
+      color: var(--gold-light);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .setup-inline-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .setup-inline-row input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 12px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .setup-inline-row input:focus {
+      border-color: var(--gold-border);
+    }
+
+    .setup-file-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       EXPERTISE, SKILLS & WORKFLOW
+       ===================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 24px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .skills-panel {
+      margin-top: 26px;
+      padding: 24px 26px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skills-panel h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    html[dir="rtl"] .skills-panel h3 {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .process-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+      border: 1px solid var(--border);
+    }
+
+    .process-step {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      opacity: 0.7;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .process-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .process-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       CONTACT CTA & FOOTER
+       ===================================================================== */
+    .cta-box {
+      border-radius: var(--radius-lg);
+      padding: 54px 32px;
+      text-align: center;
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(ellipse 65% 80% at 50% 0%, rgba(212, 168, 83, 0.16), transparent 65%),
+        var(--bg-elevated);
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    html[dir="rtl"] .cta-box h2 {
+      font-family: var(--font-ar);
+      font-weight: 800;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-inline: auto;
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       LIGHTBOX MODAL PLAYER
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 7, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-shell {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      background: #101014;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold-light);
+    }
+
+    .modal-stage {
+      background: #050507;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      padding: 0;
+    }
+
+    .player-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050507;
+      position: relative;
+    }
+
+    .player-frame-wrap.vertical {
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+      margin-inline: auto;
+      max-height: 66vh;
+    }
+
+    .player-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .player-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 36px 24px;
+      color: var(--text-secondary);
+    }
+
+    .player-placeholder code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--gold-light);
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .modal-info {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-info p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .modal-info-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-file-hint {
+      display: none;
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    body.setup-active .modal-file-hint {
+      display: inline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 200;
+      background: #1c1a15;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    html[dir="rtl"] .toast {
+      transform: translateX(50%) translateY(20px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    html[dir="rtl"] .toast.show {
+      transform: translateX(50%) translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .spotlight-card {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-visual {
+        min-height: 240px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 34px;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .video-grid,
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-body {
+        padding: 26px 22px;
+      }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-title {
+        font-size: 14px;
+      }
+      .container {
+        padding-inline: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       HEADER
+       =================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brandMark">AR</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandName">Ahmed Rohoma</span>
+          <span class="brand-sub" data-i18n="brandSub">AI Video Producer</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#portfolio" data-i18n="navWork">Portfolio</a>
+        <a href="#expertise" data-i18n="navExpertise">Capabilities</a>
+        <a href="#process" data-i18n="navProcess">Workflow</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">العربية</span>
+        </button>
+        <a href="#contact" class="btn btn-gold btn-sm" data-i18n="navContactCta">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Owner Setup Bar (ONLY appears when opening URL with ?setup=1 — completely invisible to recruiters & companies) -->
+    <div class="container">
+      <div class="setup-banner" id="setupBanner" role="region" aria-label="Drive link setup">
+        <div class="setup-banner-info">
+          <h3 data-i18n="setupTitle">Link Setup Mode (Owner Only)</h3>
+          <p data-i18n="setupDesc">Paste any Google Drive share URL or File ID directly on each card below, then copy the updated VIDEOS array into your index.html file.</p>
+        </div>
+        <div class="setup-progress">
+          <span class="setup-pill" id="setupCount">0 / 15</span>
+          <button type="button" class="btn btn-gold btn-sm" id="copyConfigBtn" data-i18n="setupCopy">Copy VIDEOS Array</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="exitSetupBtn" data-i18n="setupExit">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="heroBadge">Open to Roles, Agencies &amp; Brand Collaborations</span>
+        </div>
+
+        <h1 data-i18n-html="heroTitle">
+          AI Video Production Built for <em>Modern</em> Companies
+        </h1>
+
+        <p class="lead" data-i18n="heroLead">
+          Commercial product ads, executive explainers, realistic AI presenters, cinematic trailers, and VFX — directed and post-produced in English &amp; Arabic for marketing teams, agencies, and enterprises.
+        </p>
+
+        <div class="hero-location" id="heroLocation"></div>
+
+        <div class="hero-ctas" id="heroCtas">
+          <a href="#portfolio" class="btn btn-gold" data-i18n="heroCtaPrimary">Explore Portfolio</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="heroCtaSecondary">Contact Me</a>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-num" id="statVideoCount">15</div>
+            <div class="stat-label" data-i18n="stat1Label">Curated Video Samples</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5</div>
+            <div class="stat-label" data-i18n="stat2Label">Production Disciplines</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">EN · AR</div>
+            <div class="stat-label" data-i18n="stat3Label">Bilingual Production</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">16:9 · 9:16</div>
+            <div class="stat-label" data-i18n="stat4Label">Web, Broadcast &amp; Social</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FEATURED SPOTLIGHT
+         ================================================================= -->
+    <section class="spotlight-section" aria-label="Featured showcase">
+      <div class="container">
+        <article class="spotlight-card" id="spotlightCard"></article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PORTFOLIO GRID
+         ================================================================= -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="portKicker">Selected Work</div>
+            <h2 class="section-title" data-i18n="portTitle">Portfolio Library</h2>
+          </div>
+          <p class="section-desc" data-i18n="portDesc">
+            Filter by discipline, language, or aspect ratio — click any sample to watch in the theater player.
+          </p>
+        </div>
+
+        <div class="controls-panel">
+          <div class="filter-tabs" id="categoryTabs" role="tablist" aria-label="Video categories"></div>
+
+          <div class="secondary-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search videos by title or topic..." aria-label="Search videos" />
+            </div>
+
+            <div class="mini-filters">
+              <select class="mini-select" id="langFilter" aria-label="Filter by language">
+                <option value="all" data-i18n="filterAllLang">All Languages</option>
+                <option value="EN">English (EN)</option>
+                <option value="AR">العربية (AR)</option>
+              </select>
+
+              <select class="mini-select" id="aspectFilter" aria-label="Filter by aspect ratio">
+                <option value="all" data-i18n="filterAllAspect">All Formats</option>
+                <option value="16:9">16:9 Landscape</option>
+                <option value="9:16">9:16 Vertical</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CAPABILITIES & SKILLS (Tailored for Hiring Managers & Companies)
+         ================================================================= -->
+    <section class="section" id="expertise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="srvKicker">Capabilities</div>
+            <h2 class="section-title" data-i18n="srvTitle">What I Bring to Your Team</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 data-i18n="srv1Title">Commercial &amp; Product Ads</h3>
+            <p data-i18n="srv1Desc">Macro visuals, liquid simulations, backlit mist, and sound-designed packshots ready for product launches and paid campaigns.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            </div>
+            <h3 data-i18n="srv2Title">Corporate &amp; Finance Explainers</h3>
+            <p data-i18n="srv2Desc">Clear, executive-ready videos simplifying finance, advisory, education, and B2B offerings in English or Arabic.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <h3 data-i18n="srv3Title">AI Presenters &amp; Training</h3>
+            <p data-i18n="srv3Desc">Natural spokespersons staged in libraries, auditoriums, or custom corporate environments for onboarding and courses.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <h3 data-i18n="srv4Title">Cinematic Storytelling &amp; VFX</h3>
+            <p data-i18n="srv4Desc">Brand films, trailers, atmospheric social reels, stylized 3D characters, and seamless AI visual effects.</p>
+          </div>
+        </div>
+
+        <div class="skills-panel">
+          <h3 data-i18n="skillsTitle">Core Skills &amp; Production Focus</h3>
+          <div class="skills-chips" id="skillsChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         WORKFLOW
+         ================================================================= -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="procKicker">Production Pipeline</div>
+            <h2 class="section-title" data-i18n="procTitle">From Brief to Final Cut</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-step">01</div>
+            <h3 data-i18n="proc1Title">Creative Direction &amp; References</h3>
+            <p data-i18n="proc1Desc">Aligning on campaign objectives, audience, script pacing, aspect ratio (16:9 / 9:16), and locking visual reference frames.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step">02</div>
+            <h3 data-i18n="proc2Title">AI Generation &amp; Continuity</h3>
+            <p data-i18n="proc2Desc">Producing clean, consistent shots preserving product geometry, lighting mood, camera motion, and character identity.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-step">03</div>
+            <h3 data-i18n="proc3Title">Editing, Sound Design &amp; Delivery</h3>
+            <p data-i18n="proc3Desc">Final assembly in CapCut with pacing, SFX, voiceover sync, clean typography, and brand-ready masters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT CTA (For Hiring Managers, Recruiters & Companies)
+         ================================================================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <h2 data-i18n="ctaTitle">Hiring for Your Team or Planning a Campaign?</h2>
+          <p data-i18n="ctaDesc">
+            Reach out for full-time or remote AI video roles, creative agency partnerships, or commercial production inquiries in English or Arabic.
+          </p>
+          <div class="cta-buttons" id="ctaButtons"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footerCopy">© <span id="year"></span> Ahmed Rohoma — AI Video Portfolio.</div>
+      <div class="footer-note" data-i18n="footerTagline">Commercial · Corporate · Cinematic · VFX</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       LIGHTBOX VIDEO MODAL
+       =================================================================== -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-top">
+        <div class="modal-top-meta">
+          <span class="chip chip-gold" id="modalCat"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <div class="modal-controls">
+          <button type="button" class="icon-btn" id="prevVideoBtn" aria-label="Previous video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="nextVideoBtn" aria-label="Next video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-stage">
+        <div class="player-frame-wrap" id="playerWrap"></div>
+      </div>
+
+      <div class="modal-info">
+        <div class="meta-row" id="modalMeta"></div>
+        <p id="modalDesc"></p>
+        <div class="modal-info-foot">
+          <span class="modal-file-hint" id="modalFileHint"></span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="openDriveExternal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span data-i18n="openInDrive">Open Video in Drive</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       ★★★  1) بياناتك وروابط التوظيف والتواصل — عدّلها هنا بسهولة  ★★★
+       PROFILE CONFIG — Edit your details here (leave "" to hide any button)
+       ========================================================================= */
+    const PROFILE = {
+      name: "Ahmed Rohoma",      // عدّل الاسم هنا لو تحب (مثلاً: "Ahmed Ashraf")
+      initials: "AR",            // الحروف اللي تظهر في الشعار الصغير أعلى الصفحة
+      locationEn: "Egypt · Open to Remote & Relocation",
+      locationAr: "مصر · متاح للعمل عن بُعد أو داخل الشركة",
+      email: "ahmedrohoma4@gmail.com",
+      linkedinUrl: "https://www.linkedin.com/in/ahmedrohoma10",
+      cvUrl: "",                 // رابط ملف السيرة الذاتية (PDF على Google Drive مثلاً)
+      whatsapp: "",              // مثال: "2010XXXXXXXX" (بدون + أو مسافات)
+      driveFolderUrl: "https://drive.google.com/drive/folders/18nEm0eq8ygoCFAuYg8k6sHCQ2eyf6utE",
+      defaultLanguage: "en",     // "en" (ممتاز للشركات الدولية) أو "ar" (للشركات العربية)
+      featuredVideoId: "15"      // الفيديو الرئيسي أعلى الصفحة
+    };
+
+    /* =========================================================================
+       ★★★  المهارات والأدوات — أضف أي أداة تستخدمها فعلياً هنا  ★★★
+       ========================================================================= */
+    const SKILLS = {
+      en: [
+        "AI Video Production",
+        "Commercial Product Direction",
+        "Prompt Engineering & Consistency",
+        "Visual Reference Workflows",
+        "AI Presenters & Lip-Sync",
+        "VFX & Scene Compositing",
+        "Sound Design & Pacing",
+        "CapCut Post-Production",
+        "Bilingual Content (EN / AR)",
+        "16:9 & 9:16 Adaptation"
+      ],
+      ar: [
+        "إنتاج فيديو بالذكاء الاصطناعي",
+        "إخراج إعلانات المنتجات",
+        "هندسة الأوامر وثبات المشاهد",
+        "سير عمل الصور المرجعية",
+        "مقدمو AI ومزامنة الصوت",
+        "المؤثرات البصرية والدمج VFX",
+        "تصميم الصوت والإيقاع",
+        "المونتاج عبر CapCut",
+        "إنتاج ثنائي اللغة (عربي / إنجليزي)",
+        "تهيئة مقاسات 16:9 و 9:16"
+      ]
+    };
+
+    /* =========================================================================
+       ★★★  2) هنا تضع روابط Google Drive للـ 15 فيديو بسهولة  ★★★
+       لإضافة الروابط بسرعة: افتح رابط موقعك وزوّد في آخره  ?setup=1
+       سيظهر لك صندوق لصق مباشر جوه كل كارت + زر نسخ القائمة جاهزة.
+       (وضع الإعداد ده مخفي تماماً عن الشركات ومسؤولي التوظيف!)
+
+       ملاحظة: يفضّل أيضاً إعادة تسمية الفيديو رقم 02 داخل Drive من
+       02_Upwork-Intro_... إلى 02_Corporate-Intro_Fractional-CFO_EN_16x9.mp4
+       ========================================================================= */
+    const VIDEOS = [
+      // --- 15: إعلان العطر الفاخر (العمل المميز الجديد) ---
+      {
+        id: "15",
+        fileName: "15_Product-Ad_Nocturne-Luxury-Perfume_EN_30s_16x9.mp4",
+        driveUrl: "https://drive.google.com/file/d/1VPXe6XNnb0YCB0IjUeZNN8e5p_0qIaYW/view?usp=drivesdk",
+        thumbnail: "",
+        category: "commercial",
+        lang: "EN",
+        duration: "0:30",
+        aspect: "16:9",
+        visible: true,
+        titleEn: "Nocturne — Luxury Perfume Commercial (30s)",
+        titleAr: "إعلان عطر فاخر — Nocturne (٣٠ ثانية)",
+        descEn: "Three-part luxury product ad showcasing macro amber glass lighting, fluid splash physics, backlit spray mist, floating oud & amber VFX, and a clean hero packshot.",
+        descAr: "إعلان تجاري فاخر يبرز تصوير الماكرو، حركة السوائل، لحظة الرش المضيئة، مؤثرات العود والعنبر الطافية، واللقطة الختامية للمنتج."
+      },
+
+      // --- 01: شرح التضخم ---
+      {
+        id: "01",
+        fileName: "01_Finance-Explainer_Why-Prices-Stay-High_EN_16x9.mp4",
+        driveUrl: "https://drive.google.com/file/d/1-9uWdrWZUXRbLGZrKwKFaW84sINGb8Ut/view?usp=drivesdk",
+        thumbnail: "",
+        category: "finance",
+        lang: "EN",
+        duration: "",
+        aspect: "16:9",
+        visible: true,
+        titleEn: "Why Prices Stay High — Economic Explainer",
+        titleAr: "لماذا تبقى الأسعار مرتفعة؟ — شرح اقتصادي",
+        descEn: "English economic explainer crafted to simplify inflation topics with an authoritative presenter and clean visual pacing.",
+        descAr: "فيديو شرح اقتصادي بالإنجليزي يبسّط مفهوم التضخم بأداء واضح وإيقاع بصري منظم."
+      },
+
+      // --- 02: مقدمة تنفيذية للاستشارات المالية ---
+      {
+        id: "02",
+        fileName: "02_Upwork-Intro_Fractional-CFO_EN_16x9.mp4",
+        driveUrl: "https://drive.google.com/file/d/1woteXMHlZQq37acHyHL9A3jaCka-3TPx/view?usp=drivesdk",
+        thumbnail: "",
+        category: "finance",
+        lang: "EN",
+        duration: "0:25",
+        aspect: "16:9",
+        visible: true,
+        titleEn: "Fractional CFO — Executive Brand Intro",
+        titleAr: "مقدمة تنفيذية — خدمات استشارات مالية (CFO)",
+        descEn: "Polished corporate spokesperson introduction delivered in English with realistic gestures and clean studio lighting.",
+        descAr: "فيديو تعريفي تنفيذي بالإنجليزي لخدمات الاستشارات المالية بإضاءة استوديو وحركة طبيعية."
+      },
+
+      // --- 13: تريلر فيلم إخوة للأبد ---
+      {
+        id: "13",
+        fileName: "13_Movie-Trailer_Brothers-Forever_EN.mp4",
+        driveUrl: "https://drive.google.com/file/d/1yWN3plNotlZQss1HnLiTpNUAyS_X3A0T/view?usp=drivesdk",
+        thumbnail: "",
+        category: "cinematic",
+        lang: "EN",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "Brothers Forever — Cinematic Trailer",
+        titleAr: "إخوة للأبد — تريلر فيلم سينمائي",
+        descEn: "English cinematic movie trailer cut designed for dramatic momentum, mood, and storytelling impact.",
+        descAr: "تريلر سينمائي بالإنجليزي مصمم لبناء التوتر والإيقاع الدرامي."
+      },
+
+      // --- 03: البنت والتنين الصغير - داخل البيت ---
+      {
+        id: "03",
+        fileName: "03_AI-VFX_Baby-Dragon-LivingRoom_AR_16x9.mp4",
+        driveUrl: "https://drive.google.com/file/d/1IJQvdhQwhWuP0hjTemVHg6U4hkQqw_Mn/view?usp=drivesdk",
+        thumbnail: "",
+        category: "vfx",
+        lang: "AR",
+        duration: "0:10",
+        aspect: "16:9",
+        visible: true,
+        titleEn: "Baby Dragon — Indoor VFX Sequence",
+        titleAr: "التنين الصغير — مشهد VFX منزلي",
+        descEn: "Indoor AI VFX integration featuring a tiny fantasy dragon landing on a girl's hand with warm lighting and sparkle accents.",
+        descAr: "مشهد مؤثرات بصرية يدمج تنيناً صغيراً يهبط على يد فتاة داخل المنزل مع إضاءة دافئة ومؤثرات لمعان."
+      },
+
+      // --- 04: أنيميشن ثلاثي الأبعاد ---
+      {
+        id: "04",
+        fileName: "04_3D-Animation_Stylized-Character.mp4",
+        driveUrl: "https://drive.google.com/file/d/1X9UqocaJY7EFu7CR8ueS1dPhQyewnCr2/view?usp=drivesdk",
+        thumbnail: "",
+        category: "vfx",
+        lang: "AR",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "3D Stylized Character Animation",
+        titleAr: "أنيميشن ثلاثي الأبعاد — شخصية كرتونية",
+        descEn: "Stylized 3D character render showcasing expressive animation, warm interior lighting, and visual polish.",
+        descAr: "أنيميشن 3D لشخصية مصممة بأسلوب سينمائي دافئ وتفاصيل تعبيرية."
+      },
+
+      // --- 05: مشهد الشارع والمطر ---
+      {
+        id: "05",
+        fileName: "05_Cinematic_Rainy-Night-Monologue_AR_9x16.mp4",
+        driveUrl: "https://drive.google.com/file/d/1ERazmTrrq3I4p2qqqCiqihnW1NMnVO7B/view?usp=drivesdk",
+        thumbnail: "",
+        category: "cinematic",
+        lang: "AR",
+        duration: "0:17",
+        aspect: "9:16",
+        visible: true,
+        titleEn: "Rainy Night Monologue — Vertical Film",
+        titleAr: "مونولوج ليلة ممطرة — مشهد طولي",
+        descEn: "Moody atmospheric night scene with rain, mist, street reflections, and emotional Arabic voiceover built for vertical platforms.",
+        descAr: "مشهد ليلي سينمائي تحت المطر والبخار مع تعليق صوتي عاطفي مخصص لمنصات الفيديو الطولي."
+      },
+
+      // --- 06: الدراما العائلية ---
+      {
+        id: "06",
+        fileName: "06_Cinematic-Drama_Family-Memory_AR_9x16.mp4",
+        driveUrl: "https://drive.google.com/file/d/1JGn4HccIFaaSSsPUqIje6-7oQ762_kbS/view?usp=drivesdk",
+        thumbnail: "",
+        category: "cinematic",
+        lang: "AR",
+        duration: "0:26",
+        aspect: "9:16",
+        visible: true,
+        titleEn: "Family Memory — Cinematic Drama",
+        titleAr: "ذكريات العائلة — دراما سينمائية",
+        descEn: "Emotional Arabic storytelling piece centered around family nostalgia and cinematic close-up framing.",
+        descAr: "قصة درامية مؤثرة عن الذكريات العائلية بتصوير سينمائي وإيقاع عاطفي."
+      },
+
+      // --- 07: البنت والتنين الصغير - الحديقة ---
+      {
+        id: "07",
+        fileName: "07_AI-VFX_Baby-Dragon-Park-Picnic_AR_16x9.mp4",
+        driveUrl: "https://drive.google.com/file/d/10CuuJVggyVYT6Zm8E6Tt6y-TTHqu3gkZ/view?usp=drivesdk",
+        thumbnail: "",
+        category: "vfx",
+        lang: "AR",
+        duration: "0:10",
+        aspect: "16:9",
+        visible: true,
+        titleEn: "Baby Dragon — Outdoor Park VFX (Alt Version)",
+        titleAr: "التنين الصغير — مشهد الحديقة (نسخة بديلة)",
+        descEn: "Alternate outdoor environment variation demonstrating consistent fantasy creature integration in natural daylight.",
+        descAr: "نسخة خارجية بديلة في ضوء النهار تستعرض ثبات دمج الشخصية الخيالية في بيئات مختلفة."
+      },
+
+      // --- 08: حكاية الجنينة وقت الغروب ---
+      {
+        id: "08",
+        fileName: "08_Storytelling_Golden-Hour-Garden.mp4",
+        driveUrl: "https://drive.google.com/file/d/1VwPdxjE1yGOielSa7-9qODRl074LbVRf/view?usp=drivesdk",
+        thumbnail: "",
+        category: "cinematic",
+        lang: "AR",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "Golden Hour Garden — Storytelling",
+        titleAr: "حديقة وقت الغروب — قصة سينمائية",
+        descEn: "Warm golden-hour narrative scene featuring natural outdoor lighting and emotional intergenerational storytelling.",
+        descAr: "مشهد قصصي دافئ بإضاءة الغروب الطبيعية يجمع بين أب وطفل في حديقة."
+      },
+
+      // --- 09: مقدم في مكتبة كلاسيكية ---
+      {
+        id: "09",
+        fileName: "09_AI-Presenter_Classic-Library.mp4",
+        driveUrl: "https://drive.google.com/file/d/1zxP5XsOA2j6i9U0X3qD3c2Dx0BbY3Tsq/view?usp=drivesdk",
+        thumbnail: "",
+        category: "presenters",
+        lang: "AR",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "Classic Library — AI Presenter",
+        titleAr: "مقدم ذكاء اصطناعي — مكتبة كلاسيكية",
+        descEn: "Executive AI presenter staged inside a warm wood-paneled classic library, suited for corporate courses and thought leadership.",
+        descAr: "مقدم فيديو بالذكاء الاصطناعي داخل مكتبة خشبية كلاسيكية، مناسب للكورسات والمحتوى المؤسسي."
+      },
+
+      // --- 10: مقدم في مدرج جامعة واسع ---
+      {
+        id: "10",
+        fileName: "10_AI-Presenter_University-Auditorium-Wide.mp4",
+        driveUrl: "https://drive.google.com/file/d/1HfPmKilf4LvAMfYmh7hWZS1SwqLaQIpW/view?usp=drivesdk",
+        thumbnail: "",
+        category: "presenters",
+        lang: "EN",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "University Auditorium (Wide) — AI Presenter",
+        titleAr: "مقدم ذكاء اصطناعي — مدرج جامعة (لقطة واسعة)",
+        descEn: "Wide-shot lecture setting inside a university auditorium suited for educational programs and keynote previews.",
+        descAr: "لقطة واسعة لمقدم داخل مدرج جامعي، مناسبة للبرامج التعليمية والمحاضرات."
+      },
+
+      // --- 11: مقدم في مدرج جامعة قريب ---
+      {
+        id: "11",
+        fileName: "11_AI-Presenter_University-CloseUp.mp4",
+        driveUrl: "https://drive.google.com/file/d/1S1EG1nU-voZ_bdHZB9oFrpgFTVTx7-Cz/view?usp=drivesdk",
+        thumbnail: "",
+        category: "presenters",
+        lang: "EN",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "University Auditorium (Close-Up) — AI Presenter",
+        titleAr: "مقدم ذكاء اصطناعي — مدرج جامعة (لقطة قريبة)",
+        descEn: "Close-up university auditorium framing with shallow depth of field focused on expression and direct-to-camera delivery.",
+        descAr: "لقطة قريبة داخل مدرج جامعة بعزل بصري يركّز على تعبيرات المقدم وتواصله المباشر."
+      },
+
+      // --- 12: موشن علم قطر ---
+      {
+        id: "12",
+        fileName: "12_Motion_Qatar-Flag.mp4",
+        driveUrl: "https://drive.google.com/file/d/1khVjT-Vv8ADcAtxpTyHMM-rH2JBfSYyw/view?usp=drivesdk",
+        thumbnail: "",
+        category: "commercial",
+        themeOverride: "theme-motion",
+        lang: "AR",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "Qatar Flag — Cloth Motion Graphics",
+        titleAr: "علم قطر — موشن جرافيك واقعي",
+        descEn: "Realistic waving cloth motion visual suited for national campaigns, corporate events, and broadcast openers.",
+        descAr: "مشهد حركة قماش واقعي لعلم قطر، مناسب للحملات الوطنية والفعاليات المؤسسية."
+      },
+
+      // --- 14: احتفال مشاهير وسط سيارات فارهة ---
+      {
+        id: "14",
+        fileName: "14_Cinematic_Celebrities-Luxury-Cars-Hometown-Celebration.mp4",
+        driveUrl: "https://drive.google.com/file/d/1fdsGvEYOEWNAnbsl4qr2gMKEW-E6it4a/view?usp=drivesdk",
+        thumbnail: "",
+        category: "cinematic",
+        lang: "AR",
+        duration: "",
+        aspect: "",
+        visible: true,
+        titleEn: "Homecoming Celebration — Luxury Cars Scene",
+        titleAr: "استقبال المشاهير — سيارات فارهة واحتفال أهالي",
+        descEn: "High-energy cinematic crowd arrival featuring two celebrity figures surrounded by luxury cars and hometown celebrations.",
+        descAr: "مشهد سينمائي حيوي لوصول مشاهير وسط سيارات فارهة واحتفال كبير من الأهالي."
+      }
+    ];
+
+    /* =========================================================================
+       TRANSLATIONS (EN / AR)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        brandSub: "AI Video Producer",
+        navWork: "Portfolio",
+        navExpertise: "Capabilities",
+        navProcess: "Workflow",
+        navContact: "Contact",
+        navContactCta: "Get in Touch",
+        setupTitle: "Link Setup Mode (Owner Only)",
+        setupDesc: "Paste any Google Drive share URL or File ID directly on each card below, then copy the updated VIDEOS array into your index.html file.",
+        setupCopy: "Copy VIDEOS Array",
+        setupExit: "Close",
+        heroBadge: "Open to Roles, Agencies & Brand Collaborations",
+        heroTitle: 'AI Video Production Built for <em>Modern</em> Companies',
+        heroLead: "Commercial product ads, executive explainers, realistic AI presenters, cinematic trailers, and VFX — directed and post-produced in English & Arabic for marketing teams, agencies, and enterprises.",
+        heroCtaPrimary: "Explore Portfolio",
+        heroCtaSecondary: "Contact Me",
+        downloadCv: "Download CV",
+        stat1Label: "Curated Video Samples",
+        stat2Label: "Production Disciplines",
+        stat3Label: "Bilingual Production",
+        stat4Label: "Web, Broadcast & Social",
+        spotlightTag: "Featured Showcase",
+        spotlightBtn: "Watch Video",
+        portKicker: "Selected Work",
+        portTitle: "Portfolio Library",
+        portDesc: "Filter by discipline, language, or aspect ratio — click any sample to watch in the theater player.",
+        searchPlaceholder: "Search videos by title or topic...",
+        filterAllLang: "All Languages",
+        filterAllAspect: "All Formats",
+        watchNow: "Watch",
+        linkSoon: "Coming Soon",
+        previewHint: "Preview link will be added shortly.",
+        previewHintSetup: "Paste the Google Drive share link for this file in Setup Mode (?setup=1) or inside const VIDEOS in index.html.",
+        noResults: "No videos match your current filter. Try clearing the search or switching categories.",
+        openInDrive: "Open Video in Drive",
+        openFolder: "Browse Drive Archive",
+        sendEmail: "Email Me",
+        whatsappBtn: "WhatsApp",
+        linkedinBtn: "LinkedIn",
+        srvKicker: "Capabilities",
+        srvTitle: "What I Bring to Your Team",
+        srv1Title: "Commercial & Product Ads",
+        srv1Desc: "Macro visuals, liquid simulations, backlit mist, and sound-designed packshots ready for product launches and paid campaigns.",
+        srv2Title: "Corporate & Finance Explainers",
+        srv2Desc: "Clear, executive-ready videos simplifying finance, advisory, education, and B2B offerings in English or Arabic.",
+        srv3Title: "AI Presenters & Training",
+        srv3Desc: "Natural spokespersons staged in libraries, auditoriums, or custom corporate environments for onboarding and courses.",
+        srv4Title: "Cinematic Storytelling & VFX",
+        srv4Desc: "Brand films, trailers, atmospheric social reels, stylized 3D characters, and seamless AI visual effects.",
+        skillsTitle: "Core Skills & Production Focus",
+        procKicker: "Production Pipeline",
+        procTitle: "From Brief to Final Cut",
+        proc1Title: "Creative Direction & References",
+        proc1Desc: "Aligning on campaign objectives, audience, script pacing, aspect ratio (16:9 / 9:16), and locking visual reference frames.",
+        proc2Title: "AI Generation & Continuity",
+        proc2Desc: "Producing clean, consistent shots preserving product geometry, lighting mood, camera motion, and character identity.",
+        proc3Title: "Editing, Sound Design & Delivery",
+        proc3Desc: "Final assembly in CapCut with pacing, SFX, voiceover sync, clean typography, and brand-ready masters.",
+        ctaTitle: "Hiring for Your Team or Planning a Campaign?",
+        ctaDesc: "Reach out for full-time or remote AI video roles, creative agency partnerships, or commercial production inquiries in English or Arabic.",
+        footerTagline: "Commercial · Corporate · Cinematic · VFX",
+        copiedToast: "Copied! Paste it over const VIDEOS = [...] in index.html.",
+        categories: {
+          all: "All Videos",
+          commercial: "Ads & Motion",
+          finance: "Corporate & Finance",
+          presenters: "AI Presenters",
+          cinematic: "Cinematic & Drama",
+          vfx: "VFX & 3D"
+        }
+      },
+      ar: {
+        brandSub: "صانع فيديو بالذكاء الاصطناعي",
+        navWork: "الأعمال",
+        navExpertise: "القدرات",
+        navProcess: "خطوات العمل",
+        navContact: "التواصل",
+        navContactCta: "تواصل معي",
+        setupTitle: "وضع إضافة روابط Google Drive (خاص بك فقط)",
+        setupDesc: "الصق أي رابط مشاركة من Google Drive أو الـ File ID مباشرة داخل كل كارت، ثم اضغط نسخ واستبدل قائمة VIDEOS داخل ملف index.html.",
+        setupCopy: "نسخ مصفوفة VIDEOS",
+        setupExit: "إغلاق",
+        heroBadge: "متاح للوظائف والشركات ووكالات الإنتاج",
+        heroTitle: 'إنتاج فيديو بالذكاء الاصطناعي <em>للعلامات التجارية والشركات</em>',
+        heroLead: "إعلانات منتجات فاخرة، شروحات مؤسسية ومالية، مقدمو AI واقعيون، تريلرات سينمائية ومؤثرات بصرية VFX — بإخراج ومونتاج ثنائي اللغة (العربية والإنجليزية) لفرق التسويق والشركات.",
+        heroCtaPrimary: "استعراض الأعمال",
+        heroCtaSecondary: "تواصل معي",
+        downloadCv: "تحميل السيرة الذاتية (CV)",
+        stat1Label: "نموذج فيديو مختار",
+        stat2Label: "تخصصات إنتاج",
+        stat3Label: "إنتاج ثنائي اللغة",
+        stat4Label: "مقاسات الويب والسوشيال",
+        spotlightTag: "العمل المميز",
+        spotlightBtn: "شاهد الفيديو",
+        portKicker: "أعمال مختارة",
+        portTitle: "مكتبة البورتفوليو",
+        portDesc: "صفّي الأعمال حسب المجال أو اللغة أو المقاس، واضغط على أي نموذج للمشاهدة المباشرة.",
+        searchPlaceholder: "ابحث عن فيديو بالعنوان أو الفكرة...",
+        filterAllLang: "كل اللغات",
+        filterAllAspect: "كل المقاسات",
+        watchNow: "مشاهدة",
+        linkSoon: "قريباً",
+        previewHint: "سيتم إضافة رابط المعاينة قريباً.",
+        previewHintSetup: "الصق رابط مشاركة Google Drive لهذا الملف عبر (?setup=1) أو داخل مصفوفة VIDEOS في index.html.",
+        noResults: "لا توجد فيديوهات مطابقة للفلتر الحالي. جرّب مسح البحث أو تغيير التصنيف.",
+        openInDrive: "فتح الفيديو في Drive",
+        openFolder: "أرشيف الفيديوهات على Drive",
+        sendEmail: "مراسلة عبر البريد",
+        whatsappBtn: "واتساب",
+        linkedinBtn: "LinkedIn",
+        srvKicker: "القدرات",
+        srvTitle: "ما الذي أقدمه لفريقك أو شركتك",
+        srv1Title: "الإعلانات والمنتجات",
+        srv1Desc: "لقطات ماكرو، حركة سوائل، رذاذ بإضاءة خلفية، وتصميم صوتي جاهز لحملات الإطلاق والإعلانات الممولة.",
+        srv2Title: "فيديوهات الشركات والمال",
+        srv2Desc: "شروحات واضحة وذات مصداقية تبسّط المالية والاستشارات والتعليم والخدمات المؤسسية بالإنجليزية أو العربية.",
+        srv3Title: "مقدمو AI والتدريب",
+        srv3Desc: "متحدثون بحركة طبيعية داخل مكتبات أو مدرجات جامعية أو بيئات مؤسسية مخصصة للتدريب والتعريف بالشركة.",
+        srv4Title: "السينما والدراما والـ VFX",
+        srv4Desc: "أفلام قصيرة، تريلرات، ريلز درامية، أنيميشن ثلاثي الأبعاد ومؤثرات بصرية متقنة.",
+        skillsTitle: "المهارات الأساسية ومجالات التركيز",
+        procKicker: "خط الإنتاج",
+        procTitle: "من الفكرة إلى النسخة النهائية",
+        proc1Title: "التوجيه والمراجع البصرية",
+        proc1Desc: "تحديد هدف الحملة والجمهور وإيقاع السكربت والمقاس (16:9 / 9:16)، وتثبيت الصور المرجعية للتناسق.",
+        proc2Title: "التوليد وثبات المشاهد",
+        proc2Desc: "إنتاج لقطات نظيفة ومتناسقة تحافظ على شكل المنتج والإضاءة وحركة الكاميرا وهوية الشخصية.",
+        proc3Title: "المونتاج وتصميم الصوت",
+        proc3Desc: "تجميع احترافي عبر CapCut يشمل الإيقاع والمؤثرات الصوتية ومزامنة الصوت والنصوص قبل التسليم.",
+        ctaTitle: "تبحث عن صانع فيديو AI لفريقك أو حملتك القادمة؟",
+        ctaDesc: "تواصل معي لفرص التوظيف بدوام كامل أو عن بُعد، الشراكة مع الوكالات، أو تنفيذ إعلانات ومحتوى الشركات.",
+        footerTagline: "إعلانات · شركات · سينما · مؤثرات بصرية",
+        copiedToast: "تم النسخ! الصقها مكان const VIDEOS = [...] في ملف index.html.",
+        categories: {
+          all: "كل الفيديوهات",
+          commercial: "إعلانات وموشن",
+          finance: "شركات ومال",
+          presenters: "مقدمو AI",
+          cinematic: "سينما ودراما",
+          vfx: "مؤثرات و 3D"
+        }
+      }
+    };
+
+    const CATEGORY_ORDER = ["all", "commercial", "finance", "presenters", "cinematic", "vfx"];
+
+    const CATEGORY_ICONS = {
+      commercial: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/></svg>`,
+      motion: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+      finance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+      presenters: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="12" rx="2"/><circle cx="12" cy="9.5" r="2.2"/><path d="M8.5 16c.8-2 6.2-2 7 0"/><line x1="8" y1="20" x2="16" y2="20"/></svg>`,
+      cinematic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="7" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="17" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`,
+      vfx: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`
+    };
+
+    /* =========================================================================
+       STATE & GOOGLE DRIVE URL UTILITIES
+       ========================================================================= */
+    const STORAGE_KEY = "ar_portfolio_corp_draft_links_v1";
+    const state = {
+      lang: PROFILE.defaultLanguage === "ar" ? "ar" : "en",
+      category: "all",
+      langFilter: "all",
+      aspectFilter: "all",
+      search: "",
+      setupMode: new URLSearchParams(window.location.search).get("setup") === "1",
+      activeVideoId: null,
+      draftLinks: loadDraftLinks()
+    };
+
+    function loadDraftLinks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveDraftLinks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.draftLinks));
+      } catch {
+        /* ignore storage errors */
+      }
+    }
+
+    function getRawUrl(video) {
+      if (state.setupMode && Object.prototype.hasOwnProperty.call(state.draftLinks, video.id)) {
+        const draft = (state.draftLinks[video.id] || "").trim();
+        if (draft) return draft;
+      }
+      return (video.driveUrl || "").trim();
+    }
+
+    function extractDriveId(input) {
+      if (!input) return "";
+      const str = input.trim();
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+        /[?&]id=([a-zA-Z0-9_-]{10,})/,
+        /\/d\/([a-zA-Z0-9_-]{10,})/
+      ];
+      for (const re of patterns) {
+        const m = str.match(re);
+        if (m) return m[1];
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) return str;
+      return "";
+    }
+
+    function getDrivePreviewUrl(input) {
+      const id = extractDriveId(input);
+      return id ? `https://drive.google.com/file/d/${id}/preview` : "";
+    }
+
+    function getDriveViewUrl(input) {
+      const id = extractDriveId(input);
+      if (id) return `https://drive.google.com/file/d/${id}/view?usp=sharing`;
+      if (input && /^https?:\/\//i.test(input)) return input;
+      return "";
+    }
+
+    function t(key) {
+      return I18N[state.lang][key] ?? I18N.en[key] ?? key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getVisibleVideos() {
+      return VIDEOS.filter(v => v.visible !== false);
+    }
+
+    function getFilteredVideos() {
+      const q = state.search.trim().toLowerCase();
+      return getVisibleVideos().filter(v => {
+        if (state.category !== "all" && v.category !== state.category) return false;
+        if (state.langFilter !== "all" && v.lang !== state.langFilter) return false;
+        if (state.aspectFilter !== "all" && v.aspect !== state.aspectFilter) return false;
+        if (q) {
+          const hay = [
+            v.titleEn, v.titleAr, v.descEn, v.descAr, v.category, v.lang, v.id
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    /* =========================================================================
+       RENDER FUNCTIONS
+       ========================================================================= */
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langLabel").textContent = state.lang === "ar" ? "English" : "العربية";
+      document.title = state.lang === "ar"
+        ? `${PROFILE.name} — بورتفوليو إنتاج فيديو بالذكاء الاصطناعي`
+        : `${PROFILE.name} — AI Video Producer & Portfolio`;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (key && I18N[state.lang][key] !== undefined) {
+          el.textContent = I18N[state.lang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (key && I18N[state.lang][key] !== undefined) {
+          el.innerHTML = I18N[state.lang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (key && I18N[state.lang][key] !== undefined) {
+          el.setAttribute("placeholder", I18N[state.lang][key]);
+        }
+      });
+
+      document.getElementById("brandName").textContent = PROFILE.name;
+      document.getElementById("brandMark").textContent = PROFILE.initials || "AR";
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("statVideoCount").textContent = String(getVisibleVideos().length);
+      document.body.classList.toggle("setup-active", state.setupMode);
+
+      const locEl = document.getElementById("heroLocation");
+      const locText = state.lang === "ar" ? PROFILE.locationAr : PROFILE.locationEn;
+      if (locText) {
+        locEl.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(locText)}</span>`;
+        locEl.style.display = "inline-flex";
+      } else {
+        locEl.style.display = "none";
+      }
+
+      const heroCtas = document.getElementById("heroCtas");
+      const heroBtns = [
+        `<a href="#portfolio" class="btn btn-gold">${escapeHtml(t("heroCtaPrimary"))}</a>`
+      ];
+      if (PROFILE.cvUrl) {
+        heroBtns.push(`<a href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${escapeHtml(t("downloadCv"))}</a>`);
+      } else {
+        heroBtns.push(`<a href="#contact" class="btn btn-ghost">${escapeHtml(t("heroCtaSecondary"))}</a>`);
+      }
+      heroCtas.innerHTML = heroBtns.join("");
+
+      const skillsWrap = document.getElementById("skillsChips");
+      const skillList = SKILLS[state.lang] || SKILLS.en;
+      skillsWrap.innerHTML = skillList
+        .map(s => `<span class="skill-pill">${escapeHtml(s)}</span>`)
+        .join("");
+
+      document.getElementById("footerCopy").innerHTML =
+        `© <span id="year">${new Date().getFullYear()}</span> ${escapeHtml(PROFILE.name)} — ${state.lang === "ar" ? "بورتفوليو إنتاج فيديو بالذكاء الاصطناعي" : "AI Video Portfolio"}.`;
+
+      renderContactButtons();
+      renderSpotlight();
+      renderCategoryTabs();
+      renderVideoGrid();
+      updateSetupCounter();
+    }
+
+    function renderContactButtons() {
+      const wrap = document.getElementById("ctaButtons");
+      const btns = [];
+
+      if (PROFILE.email) {
+        btns.push(`<a href="mailto:${escapeHtml(PROFILE.email)}" class="btn btn-gold">${escapeHtml(t("sendEmail"))}</a>`);
+      }
+      if (PROFILE.linkedinUrl) {
+        btns.push(`<a href="${escapeHtml(PROFILE.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${btns.length ? "btn-ghost" : "btn-gold"}">${escapeHtml(t("linkedinBtn"))}</a>`);
+      }
+      if (PROFILE.cvUrl) {
+        btns.push(`<a href="${escapeHtml(PROFILE.cvUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${btns.length ? "btn-ghost" : "btn-gold"}">${escapeHtml(t("downloadCv"))}</a>`);
+      }
+      if (PROFILE.whatsapp) {
+        const digits = PROFILE.whatsapp.replace(/[^\d]/g, "");
+        if (digits) {
+          btns.push(`<a href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${escapeHtml(t("whatsappBtn"))}</a>`);
+        }
+      }
+      if (PROFILE.driveFolderUrl) {
+        btns.push(`<a href="${escapeHtml(PROFILE.driveFolderUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${btns.length ? "btn-ghost" : "btn-gold"}">${escapeHtml(t("openFolder"))}</a>`);
+      }
+      wrap.innerHTML = btns.join("");
+    }
+
+    function renderSpotlight() {
+      const featured =
+        getVisibleVideos().find(v => v.id === PROFILE.featuredVideoId) ||
+        getVisibleVideos()[0];
+      const container = document.getElementById("spotlightCard");
+      if (!featured) {
+        container.style.display = "none";
+        return;
+      }
+      container.style.display = "";
+
+      const title = state.lang === "ar" ? featured.titleAr : featured.titleEn;
+      const desc = state.lang === "ar" ? featured.descAr : featured.descEn;
+      const hasLink = Boolean(extractDriveId(getRawUrl(featured)));
+      const catName = I18N[state.lang].categories[featured.category] || featured.category;
+      const chips = [
+        `<span class="chip chip-gold">${escapeHtml(catName)}</span>`,
+        featured.lang ? `<span class="chip">${escapeHtml(featured.lang)}</span>` : "",
+        featured.duration ? `<span class="chip">${escapeHtml(featured.duration)}</span>` : "",
+        featured.aspect ? `<span class="chip">${escapeHtml(featured.aspect)}</span>` : ""
+      ].filter(Boolean).join("");
+
+      const thumbHtml = featured.thumbnail
+        ? `<img src="${escapeHtml(featured.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" />`
+        : `<div class="spotlight-art">${CATEGORY_ICONS[featured.category] || CATEGORY_ICONS.commercial}</div>`;
+
+      container.innerHTML = `
+        <div class="spotlight-visual" role="button" tabindex="0" data-open-video="${escapeHtml(featured.id)}" aria-label="${escapeHtml(title)}">
+          ${thumbHtml}
+          <span class="spotlight-play-ring" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-inline-start:3px"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-tag">★ ${escapeHtml(t("spotlightTag"))}</div>
+          <h2>${escapeHtml(title)}</h2>
+          <p>${escapeHtml(desc)}</p>
+          <div class="meta-row">${chips}</div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-gold" data-open-video="${escapeHtml(featured.id)}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>${escapeHtml(hasLink ? t("spotlightBtn") : t("linkSoon"))}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategoryTabs() {
+      const visible = getVisibleVideos();
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = CATEGORY_ORDER.map(cat => {
+        const count = cat === "all"
+          ? visible.length
+          : visible.filter(v => v.category === cat).length;
+        const active = state.category === cat ? "active" : "";
+        const label = I18N[state.lang].categories[cat] || cat;
+        return `
+          <button type="button" role="tab" aria-selected="${state.category === cat}" class="tab-btn ${active}" data-cat="${cat}">
+            <span>${escapeHtml(label)}</span>
+            <span class="tab-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderVideoGrid() {
+      const grid = document.getElementById("videoGrid");
+      const items = getFilteredVideos();
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(t("noResults"))}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(video => {
+        const title = state.lang === "ar" ? video.titleAr : video.titleEn;
+        const desc = state.lang === "ar" ? video.descAr : video.descEn;
+        const catLabel = I18N[state.lang].categories[video.category] || video.category;
+        const rawUrl = getRawUrl(video);
+        const hasLink = Boolean(extractDriveId(rawUrl));
+        const themeClass = video.themeOverride || `theme-${video.category}`;
+        const iconKey = video.themeOverride === "theme-motion" ? "motion" : video.category;
+
+        const thumbVisual = video.thumbnail
+          ? `<img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(title)}" loading="lazy" />`
+          : `<div class="thumb-art">${CATEGORY_ICONS[iconKey] || CATEGORY_ICONS.cinematic}</div>`;
+
+        const topBadges = [
+          video.lang ? `<span class="badge-overlay">${escapeHtml(video.lang)}</span>` : "",
+          video.aspect ? `<span class="badge-overlay">${escapeHtml(video.aspect)}</span>` : "",
+          (!hasLink && state.setupMode) ? `<span class="badge-overlay badge-pending">${escapeHtml(t("linkSoon"))}</span>` : ""
+        ].filter(Boolean).join("");
+
+        const durationBadge = video.duration
+          ? `<span class="thumb-duration">${escapeHtml(video.duration)}</span>`
+          : "";
+
+        const setupFields = state.setupMode ? `
+          <div class="setup-inline-row" data-stop-open="1">
+            <input
+              type="text"
+              data-setup-input="${escapeHtml(video.id)}"
+              value="${escapeHtml(rawUrl)}"
+              placeholder="Paste Google Drive link or File ID..."
+            />
+            <span class="setup-file-hint">${escapeHtml(video.fileName)}</span>
+          </div>
+        ` : "";
+
+        const footLeft = [video.aspect, video.lang].filter(Boolean).join(" · ") || `#${video.id}`;
+
+        return `
+          <article class="video-card ${(!hasLink && state.setupMode) ? "link-missing-setup" : ""}" tabindex="0" role="button" data-open-video="${escapeHtml(video.id)}" aria-label="${escapeHtml(title)}">
+            <div class="thumb-wrap ${themeClass}">
+              ${thumbVisual}
+              <span class="thumb-number">#${escapeHtml(video.id)}</span>
+              <div class="thumb-badges-end">${topBadges}</div>
+              <span class="play-btn" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-inline-start:2px"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              ${durationBadge}
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${escapeHtml(catLabel)}</div>
+              <h3 class="card-title">${escapeHtml(title)}</h3>
+              <p class="card-desc">${escapeHtml(desc)}</p>
+              ${setupFields}
+              <div class="card-foot">
+                <span>${escapeHtml(footLeft)}</span>
+                <span class="card-action">
+                  ${escapeHtml(hasLink ? t("watchNow") : t("linkSoon"))}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateSetupCounter() {
+      const visible = getVisibleVideos();
+      const linked = visible.filter(v => Boolean(extractDriveId(getRawUrl(v)))).length;
+      document.getElementById("setupCount").textContent = `${linked} / ${visible.length}`;
+    }
+
+    /* =========================================================================
+       MODAL PLAYER
+       ========================================================================= */
+    function openVideoModal(videoId) {
+      const video = VIDEOS.find(v => v.id === videoId);
+      if (!video) return;
+      state.activeVideoId = video.id;
+
+      const title = state.lang === "ar" ? video.titleAr : video.titleEn;
+      const desc = state.lang === "ar" ? video.descAr : video.descEn;
+      const catLabel = I18N[state.lang].categories[video.category] || video.category;
+      const rawUrl = getRawUrl(video);
+      const previewUrl = getDrivePreviewUrl(rawUrl);
+      const externalUrl = getDriveViewUrl(rawUrl);
+
+      document.getElementById("modalCat").textContent = catLabel;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalFileHint").textContent = video.fileName;
+
+      const metaChips = [
+        `<span class="chip">#${escapeHtml(video.id)}</span>`,
+        video.lang ? `<span class="chip">${escapeHtml(video.lang)}</span>` : "",
+        video.duration ? `<span class="chip">${escapeHtml(video.duration)}</span>` : "",
+        video.aspect ? `<span class="chip">${escapeHtml(video.aspect)}</span>` : ""
+      ].filter(Boolean).join("");
+      document.getElementById("modalMeta").innerHTML = metaChips;
+
+      const playerWrap = document.getElementById("playerWrap");
+      playerWrap.classList.toggle("vertical", video.aspect === "9:16");
+
+      if (previewUrl) {
+        playerWrap.innerHTML = `<iframe src="${escapeHtml(previewUrl)}" title="${escapeHtml(title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+      } else {
+        const hint = state.setupMode ? t("previewHintSetup") : t("previewHint");
+        const codeHtml = state.setupMode ? `<code>${escapeHtml(video.fileName)}</code>` : "";
+        playerWrap.innerHTML = `
+          <div class="player-placeholder">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--gold-light);opacity:0.85"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor"/></svg>
+            <strong style="color:var(--text);font-size:15px;">${escapeHtml(t("linkSoon"))}</strong>
+            <p style="max-width:420px;font-size:13.5px;">${escapeHtml(hint)}</p>
+            ${codeHtml}
+          </div>
+        `;
+      }
+
+      const extBtn = document.getElementById("openDriveExternal");
+      if (externalUrl) {
+        extBtn.href = externalUrl;
+        extBtn.style.display = "inline-flex";
+      } else {
+        extBtn.style.display = "none";
+      }
+
+      document.getElementById("videoModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById("videoModal");
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      document.getElementById("playerWrap").innerHTML = "";
+      document.body.style.overflow = "";
+      state.activeVideoId = null;
+    }
+
+    function stepVideo(delta) {
+      const list = getFilteredVideos();
+      if (!list.length || !state.activeVideoId) return;
+      const idx = list.findIndex(v => v.id === state.activeVideoId);
+      const nextIdx = (idx + delta + list.length) % list.length;
+      openVideoModal(list[nextIdx].id);
+    }
+
+    function copyUpdatedVideosArray() {
+      const updated = VIDEOS.map(v => {
+        const clone = { ...v };
+        if (Object.prototype.hasOwnProperty.call(state.draftLinks, v.id)) {
+          const val = (state.draftLinks[v.id] || "").trim();
+          if (val) clone.driveUrl = val;
+        }
+        return clone;
+      });
+      const code = `const VIDEOS = ${JSON.stringify(updated, null, 2)};`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast(t("copiedToast"))).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(t("copiedToast"));
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "ar" : "en";
+      applyLanguage();
+    });
+
+    document.getElementById("categoryTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.getAttribute("data-cat");
+      renderCategoryTabs();
+      renderVideoGrid();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderVideoGrid();
+    });
+
+    document.getElementById("langFilter").addEventListener("change", e => {
+      state.langFilter = e.target.value;
+      renderVideoGrid();
+    });
+
+    document.getElementById("aspectFilter").addEventListener("change", e => {
+      state.aspectFilter = e.target.value;
+      renderVideoGrid();
+    });
+
+    document.body.addEventListener("click", e => {
+      if (e.target.closest("[data-stop-open]")) return;
+      const trigger = e.target.closest("[data-open-video]");
+      if (trigger) {
+        openVideoModal(trigger.getAttribute("data-open-video"));
+      }
+    });
+
+    document.body.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement?.matches("[data-open-video]")) {
+        if (document.activeElement.tagName === "INPUT") return;
+        e.preventDefault();
+        openVideoModal(document.activeElement.getAttribute("data-open-video"));
+      }
+      if (e.key === "Escape") closeVideoModal();
+      if (state.activeVideoId) {
+        if (e.key === "ArrowRight") stepVideo(state.lang === "ar" ? -1 : 1);
+        if (e.key === "ArrowLeft") stepVideo(state.lang === "ar" ? 1 : -1);
+      }
+    });
+
+    document.getElementById("videoGrid").addEventListener("input", e => {
+      const input = e.target.closest("[data-setup-input]");
+      if (!input) return;
+      const id = input.getAttribute("data-setup-input");
+      state.draftLinks[id] = input.value.trim();
+      saveDraftLinks();
+      const card = input.closest(".video-card");
+      const hasId = Boolean(extractDriveId(input.value));
+      card.classList.toggle("link-missing-setup", !hasId);
+      const badge = card.querySelector(".badge-pending");
+      if (badge) badge.style.display = hasId ? "none" : "";
+      const actionSpan = card.querySelector(".card-action");
+      if (actionSpan) {
+        actionSpan.innerHTML = `${escapeHtml(hasId ? t("watchNow") : t("linkSoon"))} <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+      }
+      if (id === PROFILE.featuredVideoId) renderSpotlight();
+      updateSetupCounter();
+    });
+
+    document.getElementById("exitSetupBtn").addEventListener("click", () => {
+      state.setupMode = false;
+      document.body.classList.remove("setup-active");
+      renderVideoGrid();
+    });
+
+    document.getElementById("copyConfigBtn").addEventListener("click", copyUpdatedVideosArray);
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeVideoModal);
+    document.getElementById("prevVideoBtn").addEventListener("click", () => stepVideo(-1));
+    document.getElementById("nextVideoBtn").addEventListener("click", () => stepVideo(1));
+    document.getElementById("videoModal").addEventListener("click", e => {
+      if (e.target.id === "videoModal") closeVideoModal();
+    });
+
+    /* Initial Boot */
+    applyLanguage();
+  </script>
+</body>
+</html>
